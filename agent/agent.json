@@ -1,0 +1,233 @@
+{
+  "rules": {
+    "version": "2026-11-30.1",
+    "file": "system.md"
+  },
+  "environments": [
+    {
+      "name": "FAFA.hdz",
+      "title": "FAFA 환경 (KeyShot)",
+      "file": "environments/FAFA.hdz"
+    }
+  ],
+  "keyshotDefaults": {
+    "version": "2560x1440-1",
+    "title": "KeyShot 새 장면·렌더 출력 해상도 2560×1440 (16:9 고정)",
+    "values": {
+      "defaultWidth": 2560,
+      "defaultHeight": 1440,
+      "output_width": 2560,
+      "output_height": 1440
+    }
+  },
+  "access": {
+    "version": "2026-11-27.1",
+    "allowedDomains": [],
+    "allowedEmailHashes": [
+      "aeea5a9f1e5a3ba7a85a84378f18bacb4e0876ccdccbc6748a992978dd3bc2e7"
+    ],
+    "contact": "관리자에게 로그인한 이메일 주소를 알려 주세요."
+  },
+  "examples": [
+    {
+      "name": "필렛 지우기 예시.3dm",
+      "title": "필렛이 들어간 몸체",
+      "tool": "m-unfillet",
+      "file": "examples/01 필렛 지우기/필렛 지우기 예시.3dm",
+      "version": "3",
+      "folder": "01 필렛 지우기"
+    },
+    {
+      "name": "필렛 크기 바꾸기 예시.3dm",
+      "title": "R2 필렛 케이스",
+      "tool": "m-refillet",
+      "file": "examples/02 필렛 크기 바꾸기/필렛 크기 바꾸기 예시.3dm",
+      "version": "3",
+      "folder": "02 필렛 크기 바꾸기"
+    },
+    {
+      "name": "스케치 3D 예시.png",
+      "title": "텀블러 스케치 이미지",
+      "tool": "m-sketch",
+      "file": "examples/03 스케치 3D/스케치 3D 예시.png",
+      "version": "1",
+      "folder": "03 스케치 3D"
+    },
+    {
+      "name": "스케치 3D 예시.3dm",
+      "title": "텀블러 스케치 → 3D 결과 비교",
+      "tool": "m-sketch",
+      "file": "examples/03 스케치 3D/스케치 3D 예시.3dm",
+      "version": "1",
+      "folder": "03 스케치 3D"
+    },
+    {
+      "name": "용량에 맞추기 예시.3dm",
+      "title": "빈 컵 (약 260ml)",
+      "tool": "m-fit-volume",
+      "file": "examples/04 용량에 맞추기/용량에 맞추기 예시.3dm",
+      "version": "3",
+      "folder": "04 용량에 맞추기"
+    },
+    {
+      "name": "메쉬 넙스 변환 예시.3dm",
+      "title": "STL 메쉬 리모컨",
+      "tool": "m-mesh2nurbs",
+      "file": "examples/05 메쉬 넙스 변환/메쉬 넙스 변환 예시.3dm",
+      "version": "3",
+      "folder": "05 메쉬 넙스 변환"
+    },
+    {
+      "name": "사출 가능 체크 예시.3dm",
+      "title": "구배 0·언더컷 커버",
+      "tool": "a-mold",
+      "file": "examples/06 사출 가능 체크/사출 가능 체크 예시.3dm",
+      "version": "3",
+      "folder": "06 사출 가능 체크"
+    },
+    {
+      "name": "3D 프린트 점검 예시.3dm",
+      "title": "얇은 벽·오버행·열린 면 부품",
+      "tool": "a-print",
+      "file": "examples/07 3D 프린트 점검/3D 프린트 점검 예시.3dm",
+      "version": "3",
+      "folder": "07 3D 프린트 점검"
+    },
+    {
+      "name": "레이어 정리 예시.3dm",
+      "title": "한 레이어에 섞인 스피커 파트",
+      "tool": "o-layers",
+      "file": "examples/08 레이어 정리/레이어 정리 예시.3dm",
+      "version": "3",
+      "folder": "08 레이어 정리"
+    },
+    {
+      "name": "D5용 레이어 정리 예시.3dm",
+      "title": "재질이 섞인 스탠드 조명",
+      "tool": "o-d5",
+      "file": "examples/09 D5용 레이어 정리/D5용 레이어 정리 예시.3dm",
+      "version": "3",
+      "folder": "09 D5용 레이어 정리"
+    },
+    {
+      "name": "객체 이름 붙이기 예시.3dm",
+      "title": "이름 없는 휴대용 선풍기",
+      "tool": "o-names",
+      "file": "examples/10 객체 이름 붙이기/객체 이름 붙이기 예시.3dm",
+      "version": "3",
+      "folder": "10 객체 이름 붙이기"
+    },
+    {
+      "name": "타공 패턴 예시.3dm",
+      "title": "스피커 앞판",
+      "tool": "g-pattern",
+      "file": "examples/11 타공 패턴/타공 패턴 예시.3dm",
+      "version": "4",
+      "folder": "11 타공 패턴"
+    },
+    {
+      "name": "타공 예시_그라데이션.png",
+      "title": "타공 패턴용 그라데이션 이미지",
+      "tool": null,
+      "file": "examples/11 타공 패턴/타공 예시_그라데이션.png",
+      "version": "1",
+      "folder": "11 타공 패턴"
+    },
+    {
+      "name": "단면 슬라이스 예시.3dm",
+      "title": "비틀린 곡면 오브제",
+      "tool": "g-slice",
+      "file": "examples/12 단면 슬라이스/단면 슬라이스 예시.3dm",
+      "version": "3",
+      "folder": "12 단면 슬라이스"
+    },
+    {
+      "name": "커브 따라 배열 예시.3dm",
+      "title": "S 커브 + 모듈",
+      "tool": "g-array",
+      "file": "examples/13 커브 따라 배열/커브 따라 배열 예시.3dm",
+      "version": "3",
+      "folder": "13 커브 따라 배열"
+    },
+    {
+      "name": "도면 치수 예시.3dm",
+      "title": "보조배터리",
+      "tool": "d-make2d",
+      "file": "examples/15 도면 치수/도면 치수 예시.3dm",
+      "version": "3",
+      "folder": "15 도면 치수"
+    },
+    {
+      "name": "도면 치수 예시.3dm",
+      "title": "보조배터리",
+      "tool": "d-dims",
+      "file": "examples/15 도면 치수/도면 치수 예시.3dm",
+      "version": "3",
+      "folder": "15 도면 치수"
+    },
+    {
+      "name": "3export 전시사 전달 예시.3dm",
+      "title": "재질·텍스처 들어간 스피커",
+      "tool": "plugin:3export",
+      "file": "examples/16 3export 전시사 전달/3export 전시사 전달 예시.3dm",
+      "version": "3",
+      "folder": "16 3export 전시사 전달"
+    },
+    {
+      "name": "3export 예시_나무결.png",
+      "title": "3export 예시 텍스처",
+      "tool": null,
+      "file": "examples/16 3export 전시사 전달/3export 예시_나무결.png",
+      "version": "1",
+      "folder": "16 3export 전시사 전달"
+    },
+    {
+      "name": "NPatch 구멍 채우기 예시.3dm",
+      "title": "구멍 난 형상",
+      "tool": "plugin:npatch",
+      "file": "examples/17 NPatch 구멍 채우기/NPatch 구멍 채우기 예시.3dm",
+      "version": "3",
+      "folder": "17 NPatch 구멍 채우기"
+    },
+    {
+      "name": "bambu 출력 준비 예시.3dm",
+      "title": "끼움 구조 조형 오브제 (부품 8개, 높이 325mm)",
+      "tool": "plugin:bambu",
+      "file": "examples/18 bambu 출력 준비/bambu 출력 준비 예시.3dm",
+      "version": "6",
+      "folder": "18 bambu 출력 준비"
+    },
+    {
+      "name": "A4 도면 예시.3dm",
+      "title": "구멍·보스가 있는 브래킷",
+      "tool": "d-a4",
+      "file": "examples/19 A4 도면/A4 도면 예시.3dm",
+      "version": "2",
+      "folder": "19 A4 도면"
+    },
+    {
+      "name": "A4 도면 예시.3dm",
+      "title": "구멍·보스가 있는 브래킷",
+      "tool": "plugin:a4draw",
+      "file": "examples/19 A4 도면/A4 도면 예시.3dm",
+      "version": "2",
+      "folder": "19 A4 도면"
+    },
+    {
+      "name": "브래킷_도면_A4 가로.svg",
+      "title": "A4 도면 결과 (SVG)",
+      "tool": null,
+      "file": "examples/19 A4 도면/브래킷_도면_A4 가로.svg",
+      "version": "1",
+      "folder": "19 A4 도면"
+    },
+    {
+      "name": "브래킷_도면_A4 가로.ai",
+      "title": "A4 도면 결과 (일러스트)",
+      "tool": null,
+      "file": "examples/19 A4 도면/브래킷_도면_A4 가로.ai",
+      "version": "1",
+      "folder": "19 A4 도면"
+    }
+  ]
+}

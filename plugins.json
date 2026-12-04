@@ -1,0 +1,67 @@
+{
+  "plugins": [
+    {
+      "id": "3export",
+      "title": "3export · 전시사 전달 파일",
+      "description": "선택한 객체를 STEP·3DS·FBX로 한 번에 내보내 '(확장자)제품명_FOUNDFOUNDED' 폴더로 정리해요. mm 기준, 바닥 Z=0·탑뷰 중앙 정렬, 라인 제거, 텍스처는 '이미지 소스'로.",
+      "version": "1.0.1",
+      "command": "Export3 (또는 3export)",
+      "required": true,
+      "file": "dist/3export-1.0.1-rh8_0-win.yak"
+    },
+    {
+      "id": "npatch",
+      "title": "NPatch · N각형 구멍 채우기",
+      "description": "구멍 둘레 엣지·커브를 고르면 매끈한 NURBS 서피스 한 장으로 채워요. 엣지마다 G0·G1·G2, 실시간 패널·제브라 미리보기. xNURBS 대신 쓰는 무료 플러그인.",
+      "version": "0.3.2",
+      "command": "NPatch, NPatchFill",
+      "required": true,
+      "file": "dist/npatch-0.3.2-rh8_0-win.yak"
+    },
+    {
+      "id": "ida-connect",
+      "title": "ida-connect · Rhino 자동 연결",
+      "description": "Rhino가 켜질 때 RhinoMCP를 자동으로 켜서 에이전트와 바로 연결해요. 파일을 더블클릭해서 Rhino를 열어도 연결돼요.",
+      "version": "1.0.0",
+      "command": "IdaConnect",
+      "required": true,
+      "file": "dist/ida-connect-1.0.0-rh8_0-win.yak"
+    },
+    {
+      "id": "bambu",
+      "title": "bambu · 뱀부 X2D 출력 준비",
+      "description": "선택한 객체를 서포트가 가장 적은 방향으로 눕히고, X2D 판(256×256×261mm)보다 크면 기울여 넣을지 나눠서 눕힐지 비교해(쓰러질 자세는 피함) 나누고 맞춤 핀 구멍(얇은 판은 퍼즐 이음, 틈 사방 0.3mm 조절 가능)을 내고, 판별로 배치해 원하는 폴더에 STL로 내보내요. 서포트가 필요한 아랫면은 빨갛게 표시.",
+      "version": "1.2.0",
+      "command": "Bambu",
+      "required": true,
+      "file": "dist/bambu-1.2.0-rh8_0-win.yak"
+    },
+    {
+      "id": "imageperf",
+      "title": "imageperf · 이미지 타공",
+      "description": "이미지(PNG·JPG) 밝기대로 구멍 크기(하프톤)나 구멍 유무를 정하는 타공. 평면 판부터 복곡면까지 법선 방향으로 트림·불리언, 원·육각·슬롯, 실시간 패널 미리보기와 이미지 끌어다 놓기.",
+      "version": "1.0.0",
+      "command": "ImagePerf",
+      "required": true,
+      "file": "dist/imageperf-1.0.0-rh8_0-win.yak"
+    },
+    {
+      "id": "a4draw",
+      "title": "a4draw · A4 도면 · 삼면도 (SVG·AI·PDF)",
+      "description": "선택한 객체를 Make2D로 탑뷰·정면·우측면 같은 원하는 뷰와 퍼스펙(3D) 뷰로 만들고 전체·지름 치수(33mm 식)를 넣어요. 삼면도는 3각법으로 한 장에, 또는 뷰마다 한 장씩 A4 도곽에 실제 축척으로 배치해 SVG, 일러스트 AI, 바로 인쇄할 PDF로 내보내요. 명령을 실행하면 설정 창이 떠요.",
+      "version": "1.2.1",
+      "command": "A4Drawing, A4DrawingExport",
+      "required": true,
+      "file": "dist/a4draw-1.2.1-rh8_0-win.yak"
+    },
+    {
+      "id": "drawprint",
+      "title": "drawprint · 인쇄 데이터 (AI 1:1)",
+      "description": "선택한 객체를 FOUNDFOUNDED 인쇄 데이터 규칙으로 일러스트 AI(mm 1:1, CMYK)로 저장해요. 레이어는 인쇄(면)·가이드(치수)·도면(외곽선)·배경색, 솔리드는 인쇄면 외곽을 실측해요. 파일 이름은 '프로젝트명_인쇄 데이터_FOUNDFOUNDED.ai'. 전달용이에요(검토용 A4 도면은 a4draw).",
+      "version": "1.0.2",
+      "command": "DrawPrint",
+      "required": true,
+      "file": "dist/drawprint-1.0.2-rh8_0-win.yak"
+    }
+  ]
+}
