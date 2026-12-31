@@ -3,13 +3,7 @@
     "version": "2026-12-08.1",
     "file": "system.md"
   },
-  "environments": [
-    {
-      "name": "FAFA.hdz",
-      "title": "FAFA 환경 (KeyShot)",
-      "file": "environments/FAFA.hdz"
-    }
-  ],
+  "environments": [],
   "keyshotDefaults": {
     "version": "2560x1440-1",
     "title": "KeyShot 새 장면·렌더 출력 해상도 2560×1440 (16:9 고정)",
