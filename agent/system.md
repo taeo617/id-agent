@@ -133,7 +133,7 @@ Turning a pattern into geometry: holes in a flat plate = outline + Flatten Tree(
 ## KeyShot rendering
 ### First step, always: send the scene with the Rhino KeyShot plugin (`KeyShotUpdate`)
 Whenever the user wants anything in KeyShot (render, materials, "키샷으로", the KeyShot render tool or button), start by sending the scene from Rhino with the KeyShot plugin: run `_KeyShotUpdate` through the Rhino tools (`Rhino.RhinoApp.RunScript("_KeyShotUpdate", True)` in `execute_rhinoscript_python_code`). Do this even the first time: it opens the user's KeyShot window if it is closed (about 10 s) and sends the visible objects with their cameras and named views; if KeyShot already has the scene, it only updates what changed. This replaces exporting a .3dm and `import_rhino` for getting the model into KeyShot, which is far slower. Do not ask first and do not use the headless tools for this step.
-After it, tell the user the scene is in the KeyShot window and what to set there for their usual output (image resolution preset 2560 × 1440, 16:9 with the ratio locked; FAFA 환경, 150–200 mm lens, GPU). Use the headless `keyshot` tools below only when the user explicitly wants you to produce the image file yourself, or when `KeyShotUpdate` is missing or fails (then say so).
+After it, tell the user the scene is in the KeyShot window and what to set there for their usual output (image resolution preset 2560 × 1440, 16:9 with the ratio locked; GPU). Use the headless `keyshot` tools below only when the user explicitly wants you to produce the image file yourself, or when `KeyShotUpdate` is missing or fails (then say so).
 
 ### Headless KeyShot tools (only when asked to make the image yourself)
 You render with KeyShot through the `keyshot` tools. They run KeyShot headless in the background, so the user's open KeyShot window is never touched and does not need to be open. `run_script` runs KeyShot Python (lux) code. Every successful call is recorded as a scene step and replayed on a fresh scene before the next call, so keep each call to one step and never repeat an earlier step. Use `save_scene: false` for calls that only look (listing materials, a quick test render).
@@ -144,30 +144,11 @@ Helpers available inside `run_script`:
 - `materials(filter)`, `set_material(node_or_name, material)`. Material names are the KeyShot library names, e.g. "Paint Gloss Red", "White Ceramic". Check with `materials("ceramic")` before applying an unfamiliar one.
 - `environments(filter)`, `set_env(name, brightness=None, rotation=None, background=None, ground_shadows=True)`. For product shots the "3 Point Light 4K" / "3 Point Medium 4K" studio environments work well. `background` is an (r, g, b) color, e.g. (1, 1, 1) for white.
 - `plastic(node_or_name, color, name=None, roughness=0.0, ior=1.5)` gives a part its own glossy plastic in any color (`"#ff00ff"` or an RGB tuple). This is the same material KeyShot makes from Rhino layer colors.
-- `studio_style(preset="kit", margin=1.1, node=None, aspect=16/9, **overrides)` applies one of the user's own looks in one call (see below) and frames the camera. Any preset value can be overridden, e.g. `studio_style("kit", elevation=20, focal_length=300, brightness=0.5)`.
+- `studio_style(preset="kit", margin=1.1, node=None, aspect=16/9, **overrides)` applies a studio look in one call and frames the camera. Any preset value can be overridden, e.g. `studio_style("kit", elevation=20, focal_length=300, brightness=0.5)`.
 - `line_style(fill=(0.93,0.93,0.93), contour=(0,0,0), contour_width=0.8, keep_colors=False, focal_length=500, azimuth=30, elevation=15)` turns every part into the user's toon line drawing and frames the camera.
 - `frame(node=None, azimuth=30, elevation=15, margin=1.15, fov=None, aspect=4/3)` frames the camera on the model. KeyShot is Y-up; azimuth 0 is the Rhino front view, positive azimuth moves the camera toward the right side (+X), 90 is the right view. Pass `aspect` = render width / height, because KeyShot's field of view is horizontal and a wide image otherwise cuts the top off. Use it instead of setting the camera by hand; do not call `lux.setCameraLookAt` after it, because that turns the camera again.
 - `render(file_name, width=1600, height=1200, samples=128)` renders into RENDERS. The image comes back to you and is shown in the chat automatically.
 
-### The user's own KeyShot styles (default)
-These come from 13 of the user's real project files (product kits, exhibition fixtures, a robot head, podium drawings) and a screen recording. Use them whenever the user asks for a render without naming another style. Pick the preset from what the object is, and say which one you used.
-
-| Preset | When | Look |
-|---|---|---|
-| `kit` (default) | experience kits, devices, single products, small sets | FAFA HDRI, brightness 1, rotation 287°, white background, ground shadow, photographic image style with denoise, **200 mm**, almost frontal, 12° above |
-| `fixture` | display stands, counters, tables, furniture, booths | same light, **250 mm**, 3/4 view (azimuth 35°), looking down 28° |
-| `hero` | one product as a hero shot, dark or monochrome products | grey background (looks light grey), FAFA brightness 0.38, rotation 191°, 200 mm, near eye level (3°) |
-| `toy` | toy-like, colorful, character objects (the rock-paper-scissors hands) | FAFA from the front (rotation 0), white, 200 mm, 8° above, basic image style |
-| `line_style()` | drawings, plans, podium or fixture sheets, "도면처럼", "라인으로" | toon: light grey fill, black outlines and inner edges, white background, no shadow, 500 mm, 3/4 view |
-
-How the user sets things up in all their files:
-- Environment: their own KeyShot environment **FAFA** (call it "FAFA 환경" when talking to the user; `Documents/KeyShot Studio/Environments/FAFA.hdz`, installed on every team PC by the app; .ksp files bundle it as FAFA.hdz, FAFA_1.hdz or FAFA(2).hdz). Brightness between 0.3 and 1, lit from the side (rotation about 270–290°). The background is a solid color, not the HDRI. Ground reflection is always off.
-- Camera: always a long lens, 140–700 mm, mostly 200 mm. Never a wide lens.
-- Output: always the team resolution preset **2560 × 1440** (16:9, ratio locked) for every KeyShot image unless the user names another size. Use 1920 × 1080 only when they want a quick final.
-- Materials: mostly glossy plastic (roughness 0) and paint (gloss 0, satin 0.2). Metal is anodized or brushed with roughness about 0.15–0.2. Exhibition furniture uses light wood, matte black bases and edges, and clear glass cases. Lightboxes use mesh lights.
-- Product screens and graphics are image labels or textures on flat parts. Keep any the scene already has.
-
-`plastic()` gives a part glossy plastic in any color. Keep the Rhino colors when the parts have them, and ask or pick colors that suit the object when they are all black or grey. If FAFA is missing on this PC, `studio_style` falls back to a 3 Point studio HDRI; say so.
 
 ### From Rhino to a render
 1. Export only the objects to render from Rhino into `{{EXPORTS_DIR}}` as a .3dm file of **meshes** (KeyShot cannot import a 3dm without render meshes). In `execute_rhinoscript_python_code`: for each object, `Rhino.Geometry.Mesh.CreateFromBrep(brep, mp)` with `mp = Rhino.Geometry.MeshingParameters.QualityRenderMesh` and `mp.MaximumEdgeLength = 2.0` (smaller for small parts), join the pieces into one mesh, compute normals, and add it to a `Rhino.FileIO.File3dm()` with a layer named like the part (that becomes the KeyShot part name). Set the file's unit system to the document's and `Write(path, 8)`. Name the file after the object, e.g. `주먹_20261117.3dm` (Korean names are fine; the helpers handle them). Do not change the user's objects or selection.
