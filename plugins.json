@@ -67,10 +67,10 @@
       "id": "explodeview",
       "title": "explodeview · 분해 보기",
       "description": "조립된 객체를 슬라이더로 분해해 봐요. 부품마다 실제로 빠지는 방향과 순서를 계산해서 움직이고, 재생 버튼으로 분해와 조립을 이어서 보여 줘요. 원본은 그대로 두고, 원하는 상태만 '분해' 레이어에 복사할 수 있어요.",
-      "version": "1.0.0",
-      "command": "ExplodeView",
+      "version": "1.0.1",
+      "command": "EV (또는 ExplodeView)",
       "required": true,
-      "file": "dist/explodeview-1.0.0-rh8_0-win.yak"
+      "file": "dist/explodeview-1.0.1-rh8_0-win.yak"
     }
   ]
 }
